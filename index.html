@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة المواقع | مواقعك في مكان واحد</title>
+<meta name="description" content="قائمة بسيطة للوصول إلى المواقع التعليمية من مكان واحد.">
+<style>
+* { box-sizing: border-box; }
+:root { --card: white; --primary-foreground: white; }
+body { background: var(--background); color: var(--foreground); }
+:root {
+  --background: oklch(0.978 0.009 85);
+  --foreground: oklch(0.29 0.035 158);
+  --primary: oklch(0.4 0.075 158);
+  --muted-foreground: oklch(0.53 0.018 150);
+  --border: oklch(0.9 0.014 95);
+  --menu-art: oklch(0.932 0.025 87);
+  --menu-sage: oklch(0.915 0.029 143);
+  --menu-art-line: oklch(0.78 0.045 100 / 45%);
+  --menu-shadow: 0 12px 35px oklch(0.3 0.03 150 / 5%);
+}
+
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; }
+a { -webkit-tap-highlight-color: transparent; }
+.menu-page { max-width: 1120px; min-height: 100svh; margin: auto; padding: 0 64px; display: flex; flex-direction: column; }
+.site-header { height: 104px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.site-name { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--foreground); font-size: 21px; font-weight: 600; }
+.name-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.header-label { font-size: 12px; color: var(--muted-foreground); }
+.menu-main { padding-top: 77px; padding-bottom: 72px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--primary); background: var(--menu-sage); padding: 6px 12px; border-radius: 30px; }
+.eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+.intro h1 { margin: 23px 0 20px; font-size: clamp(44px, 5.2vw, 67px); font-weight: 500; line-height: 1.4; letter-spacing: -2px; }
+.intro h1 > span { color: var(--primary); }
+.intro p { font-size: 15px; line-height: 1.9; color: var(--muted-foreground); margin: 0; }
+.sites-section { margin-top: 65px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.section-heading h2 { font-size: 17px; font-weight: 500; margin: 0; display: flex; align-items: center; gap: 12px; }
+.site-count { display: inline-grid; place-items: center; width: 25px; height: 25px; background: var(--menu-art); border-radius: 50%; font-size: 12px; color: var(--muted-foreground); }
+.section-heading > span { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted-foreground); }
+.sites-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.site-card { min-width: 0; text-decoration: none; color: var(--foreground); background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: transform 180ms, box-shadow 180ms, border-color 180ms; }
+.site-card:hover { transform: translateY(-5px); box-shadow: var(--menu-shadow); border-color: var(--primary); }
+.site-card:focus-visible, .site-name:focus-visible { outline: 3px solid var(--primary); outline-offset: 5px; }
+.card-art { height: 194px; position: relative; background: var(--menu-art); overflow: hidden; display: grid; place-items: center; }
+.site-card-sage .card-art { background: var(--menu-sage); }
+.card-number { position: absolute; top: 18px; right: 22px; font-size: 11px; font-family: sans-serif; color: var(--muted-foreground); }
+.art-circle { position: absolute; border: 1px solid var(--menu-art-line); border-radius: 50%; width: 245px; height: 245px; }
+.circle-one { left: -65px; bottom: -175px; }
+.circle-two { right: -70px; top: -167px; }
+.art-icon { width: 96px; height: 96px; border-radius: 24px; background: var(--background); color: var(--primary); display: grid; place-items: center; transform: rotate(-8deg); box-shadow: var(--menu-shadow); }
+.art-icon svg { transform: rotate(8deg); }
+.site-card-sage .art-icon { transform: rotate(8deg); }
+.site-card-sage .art-icon svg { transform: rotate(-8deg); }
+.art-caption { position: absolute; bottom: 16px; font-family: sans-serif; font-size: 8px; letter-spacing: 2px; color: var(--muted-foreground); }
+.card-content { padding: 25px 26px 19px; }
+.card-category { color: var(--primary); font-size: 11px; }
+.card-content h3 { font-size: 23px; font-weight: 500; margin: 7px 0 10px; }
+.card-url { display: block; text-align: right; color: var(--muted-foreground); font-family: sans-serif; font-size: 11px; overflow-wrap: anywhere; }
+.card-action { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); margin-top: 27px; padding-top: 17px; color: var(--primary); }
+.card-action > span:first-child { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.arrow-button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--background); transition: background 180ms, color 180ms; }
+.site-card:hover .arrow-button { background: var(--primary); color: var(--primary-foreground); }
+.tab-note { display: flex; justify-content: center; align-items: center; gap: 7px; font-size: 11px; color: var(--muted-foreground); margin: 21px 0 0; }
+.site-footer { margin-top: auto; display: flex; justify-content: space-between; padding: 25px 0 31px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 11px; }
+@media (min-width: 1500px) { .menu-page { max-width: 1200px; } }
+@media (max-width: 640px) {
+  .menu-page { padding: 0 24px; }
+  .site-header { height: 82px; }
+  .site-name { font-size: 18px; }
+  .header-label { font-size: 9px; }
+  .menu-main { padding-top: 47px; padding-bottom: 44px; }
+  .intro h1 { letter-spacing: -1px; }
+  .sites-section { margin-top: 43px; }
+  .section-heading > span { font-size: 9px; gap: 3px; }
+  .section-heading h2 { font-size: 15px; gap: 7px; }
+  .sites-grid { grid-template-columns: 1fr; gap: 20px; }
+  .card-art { height: 175px; }
+  .tab-note { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .site-card, .arrow-button { transition: none; } }
+</style>
+</head>
+<body>
+<div class="menu-page">
+      <header class="site-header">
+        <a href="#" class="site-name">قائمة المواقع<span class="name-dot"></span></a>
+        <span class="header-label">مساحة واحدة. روابط متعددة.</span>
+      </header>
+
+      <main class="menu-main">
+        <section class="intro" aria-labelledby="page-title">
+          <span class="eyebrow"><span></span> بوابتك إلى المعرفة</span>
+          <h1 id="page-title">مواقعك،<br /><span>في مكان واحد.</span></h1>
+          <p>قائمة بسيطة تجمع مواقعك التعليمية.<br />اختر وجهتك، وابدأ رحلتك.</p>
+        </section>
+
+        <section class="sites-section" aria-labelledby="sites-title">
+          <div class="section-heading">
+            <h2 id="sites-title">تصفّح المواقع <span class="site-count" id="site-count"></span></h2>
+            <span>اختر موقعًا للانتقال إليه <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17 7 7M7 17V7h10"/></svg></span>
+          </div>
+          <div class="sites-grid" id="sites-grid">
+            
+          </div>
+          <p class="tab-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/></svg> تفتح المواقع في علامة تبويب جديدة، لتبقى قائمتك هنا.</p>
+        </section>
+
+      </main>
+      <footer class="site-footer"><span>قائمة المواقع</span><span>أقل بحثًا، أكثر تعلّمًا.</span></footer>
+    </div>
+<script>
+const BOOK = `<svg width="49" height="49" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 3h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg>`;
+const LAYERS = `<svg width="49" height="49" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 6-10 6L2 9zM2 14l10 6 10-6M2 19l10 6 10-6"/></svg>`;
+
+// لإضافة موقع: كرّر سطرًا داخل القائمة وغيّر الاسم والرابط فقط.
+const sites = [
+  { name: "الموقع التعليمي الأول", url: "https://wafik97.github.io/teach/" },
+  { name: "الموقع التعليمي الثاني", url: "https://wafik97.github.io/teach1/" },
+];
+
+const grid = document.getElementById("sites-grid");
+document.getElementById("site-count").textContent = sites.length.toLocaleString("ar");
+sites.forEach((site, index) => {
+  const card = document.createElement("a");
+  card.className = "site-card" + (index % 2 ? " site-card-sage" : "");
+  card.href = site.url;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+  card.setAttribute("aria-label", `فتح ${site.name} في علامة تبويب جديدة`);
+  card.innerHTML = `
+    <div class="card-art" aria-hidden="true">
+      <span class="card-number"></span>
+      <span class="art-circle circle-one"></span><span class="art-circle circle-two"></span>
+      <div class="art-icon">${index % 2 ? LAYERS : BOOK}</div>
+      <span class="art-caption" dir="ltr">LEARN · EXPLORE · GROW</span>
+    </div>
+    <div class="card-content">
+      <span class="card-category">موقع تعليمي</span>
+      <h3></h3><span class="card-url" dir="ltr"></span>
+      <div class="card-action"><span>زيارة الموقع <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/></svg></span><span class="arrow-button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17 7 7M7 17V7h10"/></svg></span></div>
+    </div>`;
+  card.querySelector(".card-number").textContent = String(index + 1).padStart(2, "0");
+  card.querySelector("h3").textContent = site.name;
+  card.querySelector(".card-url").textContent = site.url.replace("https://", "");
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
